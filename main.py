@@ -372,9 +372,12 @@ async def main():
 
     print("🚀 Bot running...")
 
+    await bot.delete_webhook(
+        drop_pending_updates=True
+    )
+
     await dp.start_polling(bot)
 
 
-
-
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
